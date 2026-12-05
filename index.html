@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0a0a">
+<title>Jerry 的專案</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Geist:wght@400;500;600&family=Noto+Sans+TC:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --void:#0a0a0a;--graphite:#161616;--glass:rgba(212,212,212,.1);--bone:#ededed;--ash:#c2c2c2;--slate:#686868;--smoke:#b2b2b2;--hair:#e5e5e5;--violet:#6b62f2;
+  --dm:'DM Sans','Noto Sans TC',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --geist:'Geist','Noto Sans TC',ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{background:var(--void);color:var(--bone);font:500 16px/1.5 var(--dm);-webkit-font-smoothing:antialiased;padding-bottom:env(safe-area-inset-bottom)}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--violet);outline-offset:3px}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+
+/* floating nav */
+nav{position:fixed;top:max(14px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:6px;padding:6px 6px 6px 16px;background:rgba(22,22,22,.72);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid var(--hair);border-radius:19px;max-width:calc(100vw - 24px)}
+nav b{font-weight:500;margin-right:8px;white-space:nowrap}
+nav .links{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+nav .links::-webkit-scrollbar{display:none}
+.ghost{display:inline-block;padding:6px 14px;border:1px solid var(--hair);border-radius:9999px;color:rgba(255,255,255,.85);font-size:14px;white-space:nowrap;transition:background .15s}
+.ghost:hover{background:rgba(255,255,255,.08)}
+.pill{display:inline-block;padding:10px 20px;background:#fff;color:var(--graphite);border-radius:9999px;font-size:15px;font-weight:500}
+@media(max-width:640px){nav b{display:none}nav{padding-left:6px}}
+
+/* hero */
+.hero{margin-top:12px;padding:112px 0 0;border-radius:0 0 42px 42px;background:
+  linear-gradient(180deg,rgba(10,10,10,0) 55%,var(--void) 100%),
+  linear-gradient(100deg,#e9954b 0%,#d2625f 35%,#6a5bd0 68%,#2f58d6 100%)}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:end}
+h1{font:500 clamp(44px,8vw,72px)/1 var(--dm);letter-spacing:-.035em;color:#fff}
+.hero p{font:500 18px/1.5 var(--geist);color:rgba(255,255,255,.88);margin:20px 0 28px;max-width:30em}
+.stats{display:flex;gap:28px;margin-top:36px;padding-bottom:56px;font-size:14px;color:rgba(255,255,255,.8)}
+.stats strong{display:block;font:500 36px/1.1 var(--dm);color:#fff;letter-spacing:-.02em}
+.device{background:rgba(10,10,10,.82);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,.14);border-bottom:0;border-radius:40px 40px 0 0;padding:28px 28px 0;min-height:300px}
+.device h2{font:500 14px/1.5 var(--dm);color:var(--ash);letter-spacing:.025em;margin-bottom:14px}
+.device a{display:flex;justify-content:space-between;align-items:center;padding:14px 0;border-top:1px solid rgba(255,255,255,.1)}
+.device a:hover span{color:#fff}
+.device span{color:var(--bone)}
+.device small{color:var(--slate);font-size:13px}
+@media(max-width:860px){.hero-grid{grid-template-columns:1fr}.device{min-height:0}.stats{padding-bottom:36px}}
+
+/* sections */
+.glow{height:1px;margin:0;background:linear-gradient(90deg,transparent,transparent 40%,rgba(107,98,242,.565) 50%,transparent 60%,transparent)}
+.tools{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:56px 0 8px}
+.tools h2{font:500 clamp(28px,4vw,36px)/1.11 var(--geist);color:var(--bone)}
+.search{background:transparent;border:1px solid var(--hair);border-radius:9999px;color:var(--bone);font:500 15px var(--dm);padding:10px 18px;width:260px;max-width:100%}
+.search::placeholder{color:var(--slate)}
+section.cat{margin-top:56px}
+section.cat header{display:flex;align-items:baseline;gap:14px;margin-bottom:18px;flex-wrap:wrap}
+section.cat h3{font:600 24px/1.33 var(--geist);color:var(--bone)}
+section.cat header p{font:500 15px var(--geist);color:var(--slate)}
+.card{background:var(--glass);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px);border-radius:24px;padding:20px;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.btn{display:flex;flex-direction:column;gap:2px;padding:14px 16px;border:1px solid var(--hair);border-radius:10px;color:var(--bone);position:relative;transition:background .15s,border-color .15s}
+.btn:hover{background:rgba(255,255,255,.09)}
+.btn b{font-weight:500;padding-right:22px}
+.btn small{font-size:13px;letter-spacing:.02em;color:var(--smoke);line-height:1.4}
+.btn svg{position:absolute;top:16px;right:14px;width:14px;height:14px;stroke:var(--smoke);fill:none;stroke-width:1.5}
+.none{display:none;color:var(--slate);padding:40px 0}
+footer{margin:80px 0 56px;color:var(--slate);font-size:14px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav id="nav"><b>Jerry 的專案</b><div class="links" id="navlinks"></div></nav>
+
+<header class="hero"><div class="wrap hero-grid">
+  <div>
+    <h1>我做過的<br>所有專案</h1>
+    <p>每個網站都能直接開啟，新專案做好就會加到這裡。</p>
+    <a class="pill" href="#all">瀏覽全部</a>
+    <div class="stats"><div><strong id="count">0</strong>個網站</div><div><strong id="catcount">0</strong>個分類</div></div>
+  </div>
+  <aside class="device"><h2>最近更新</h2><div id="latest"></div></aside>
+</div></header>
+<div class="glow"></div>
+
+<main class="wrap" id="all">
+  <div class="tools"><h2>全部專案</h2><input class="search" id="q" type="search" placeholder="搜尋專案名稱" aria-label="搜尋專案"></div>
+  <div id="cats"></div>
+  <p class="none" id="none">找不到符合的專案。</p>
+  <footer>用 GitHub Pages 發布</footer>
+</main>
+
+<script>
+/* 新增專案：在 PROJECTS 最前面加一行即可（最新的放最前面，hero 會自動顯示前 4 個）
+   n=名稱  r=repo 名稱  c=分類 id  d=一句話說明 */
+const BASE="https://pixel9profold20240813-source.github.io/";
+const CATS=[
+  {id:"tool",n:"實用工具",d:"每天會用到的小工具"},
+  {id:"school",n:"學校與課表",d:"課表與校園相關"},
+  {id:"study",n:"學習與練習",d:"考試、背誦與教學"},
+  {id:"game",n:"遊戲",d:"可以和朋友一起玩"}
+];
+const PROJECTS=[
+  {n:"TRACK 短網址",r:"track-link",c:"tool",d:"短網址點擊統計，記錄時間、次數、IP"},
+  {n:"線上狼人殺",r:"werewolf-online",c:"game",d:"多人連線版，使用 Firebase"},
+  {n:"狼人殺配置系統",r:"werewolf-role-assigner",c:"game",d:"自動分配角色"},
+  {n:"English-highlight",r:"English-highlight",c:"study"},
+  {n:"vocab-cards",r:"vocab-cards",c:"study"},
+  {n:"Eng-li-test",r:"Eng-li-test",c:"study"},
+  {n:"K線訓練",r:"kline-trainer",c:"study",d:"歷史K線模擬交易"},
+  {n:"成績計算機",r:"grade-calculator",c:"tool"},
+  {n:"108班課表",r:"class-schedule",c:"school",d:"目前課程與下課倒數"},
+  {n:"106班課表",r:"class-schedule-106",c:"school",d:"陽明高中 106班"},
+  {n:"桃園高中 1年5班課表",r:"class-schedule-105",c:"school",d:"桃園高中 1年5班"},
+  {n:"幾A幾B猜數字機器人",r:"guess-bot",c:"game",d:"和機器人比誰先猜中"},
+  {n:"school-tool",r:"school-tool",c:"school"},
+  {n:"卡片夾離線版",r:"card-wallet-offline",c:"tool",d:"首次開啟後完全離線可用"},
+  {n:"卡片夾",r:"card-wallet",c:"tool",d:"載具與會員卡條碼收納"},
+  {n:"作業追蹤",r:"homework-tracker-pwa",c:"school",d:"記錄與追蹤作業"},
+  {n:"iPadOS 設定教學站",r:"ios-settings-teach",c:"study",d:"給長輩的設定教學模擬器"},
+  {n:"學測刷題",r:"gsat-quiz-site",c:"study",d:"大學學科能力測驗歷屆題"},
+  {n:"會考刷題",r:"cap-quiz-site-v2",c:"study",d:"國中教育會考歷屆題"}
+];
+const arrow='<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M5 11l6-6M6 5h5v5"/></svg>';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const btn=p=>`<a class="btn" href="${BASE}${p.r}/" target="_blank" rel="noopener"><b>${esc(p.n)}</b>${p.d?`<small>${esc(p.d)}</small>`:""}${arrow}</a>`;
+
+function render(q=""){
+  q=q.trim().toLowerCase();let shown=0;
+  document.getElementById("cats").innerHTML=CATS.map(c=>{
+    const list=PROJECTS.filter(p=>p.c===c.id&&(!q||(p.n+(p.d||"")+p.r).toLowerCase().includes(q)));
+    shown+=list.length;
+    return list.length?`<section class="cat" id="${c.id}"><header><h3>${c.n}</h3><p>${c.d}</p></header><div class="card">${list.map(btn).join("")}</div></section>`:"";
+  }).join("");
+  document.getElementById("none").style.display=shown?"none":"block";
+}
+document.getElementById("count").textContent=PROJECTS.length;
+document.getElementById("catcount").textContent=CATS.length;
+document.getElementById("navlinks").innerHTML=CATS.map(c=>`<a class="ghost" href="#${c.id}">${c.n}</a>`).join("");
+document.getElementById("latest").innerHTML=PROJECTS.slice(0,4).map(p=>`<a href="${BASE}${p.r}/" target="_blank" rel="noopener"><span>${esc(p.n)}</span><small>${esc(CATS.find(c=>c.id===p.c).n)}</small></a>`).join("");
+document.getElementById("q").addEventListener("input",e=>render(e.target.value));
+render();
+</script>
+</body>
+</html>
