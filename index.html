@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090a0c">
-<title>Jerry 的專案</title>
+<title>Y_Jry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Sora:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
@@ -91,13 +91,12 @@ footer{background:var(--void);color:var(--smoke);padding:48px 0}
 </style>
 </head>
 <body>
-<nav id="nav"><div class="wrap"><b>Jerry 的專案</b><div class="links" id="navlinks"></div></div></nav>
+<nav id="nav"><div class="wrap"><b>Y_Jry</b><div class="links" id="navlinks"></div></div></nav>
 
 <header class="hero">
   <div class="beam"></div><div class="sun"></div>
   <div class="wrap">
-    <h1>我做過的<br>所有專案</h1>
-    <p class="sub">每個網站都能直接開啟。新專案做好，就會加到這裡。</p>
+    <h1>All Project</h1>
     <a class="white" href="#all">瀏覽全部專案</a>
     <aside class="frame"><h2>最近更新</h2><div id="latest"></div></aside>
   </div>
@@ -126,22 +125,16 @@ const PROJECTS=[
   {n:"TRACK 短網址",r:"track-link",c:"tool",d:"短網址點擊統計，記錄時間、次數、IP"},
   {n:"線上狼人殺",r:"werewolf-online",c:"game",d:"多人連線版，使用 Firebase"},
   {n:"狼人殺配置系統",r:"werewolf-role-assigner",c:"game",d:"自動分配角色"},
-  {n:"English-highlight",r:"English-highlight",c:"study"},
-  {n:"vocab-cards",r:"vocab-cards",c:"study"},
-  {n:"Eng-li-test",r:"Eng-li-test",c:"study"},
+  {n:"英文文章重點本",r:"English-highlight",c:"study"},
+  {n:"英文單字卡",r:"vocab-cards",c:"study"},
   {n:"K線訓練",r:"kline-trainer",c:"study",d:"歷史K線模擬交易"},
   {n:"成績計算機",r:"grade-calculator",c:"tool"},
   {n:"108班課表",r:"class-schedule",c:"school",d:"目前課程與下課倒數"},
   {n:"106班課表",r:"class-schedule-106",c:"school",d:"陽明高中 106班"},
   {n:"桃園高中 1年5班課表",r:"class-schedule-105",c:"school",d:"桃園高中 1年5班"},
   {n:"幾A幾B猜數字機器人",r:"guess-bot",c:"game",d:"和機器人比誰先猜中"},
-  {n:"school-tool",r:"school-tool",c:"school"},
-  {n:"卡片夾離線版",r:"card-wallet-offline",c:"tool",d:"首次開啟後完全離線可用"},
   {n:"卡片夾",r:"card-wallet",c:"tool",d:"載具與會員卡條碼收納"},
-  {n:"作業追蹤",r:"homework-tracker-pwa",c:"school",d:"記錄與追蹤作業"},
-  {n:"iPadOS 設定教學站",r:"ios-settings-teach",c:"study",d:"給長輩的設定教學模擬器"},
-  {n:"學測刷題",r:"gsat-quiz-site",c:"study",d:"大學學科能力測驗歷屆題"},
-  {n:"會考刷題",r:"cap-quiz-site-v2",c:"study",d:"國中教育會考歷屆題"}
+  {n:"作業追蹤",r:"homework-tracker-pwa",c:"school",d:"記錄與追蹤作業"}
 ];
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 const url=p=>BASE+p.r+"/";
