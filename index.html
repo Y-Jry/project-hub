@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#090a0c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Y_Jry">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <title>Y_Jry</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,6 +36,8 @@ nav b{font:600 16px var(--inter);white-space:nowrap}
 .links::-webkit-scrollbar{display:none}
 .ghost{display:inline-block;padding:8px 18px;border:1px solid var(--edge);border-radius:9999px;font-weight:500;white-space:nowrap;transition:background .15s,color .15s}
 .ghost:hover{background:#fff;color:var(--void)}
+button.ghost{background:var(--iris);border-color:var(--iris);color:#fff;font:500 14px var(--inter);cursor:pointer}
+button.ghost[hidden]{display:none}
 @media(max-width:640px){nav b{display:none}}
 
 /* hero */
@@ -91,7 +99,7 @@ footer{background:var(--void);color:var(--smoke);padding:48px 0}
 </style>
 </head>
 <body>
-<nav id="nav"><div class="wrap"><b>Y_Jry</b><div class="links" id="navlinks"></div></div></nav>
+<nav id="nav"><div class="wrap"><b>Y_Jry</b><div class="links" id="navlinks"></div><button class="ghost" id="install" hidden>安裝 App</button></div></nav>
 
 <header class="hero">
   <div class="beam"></div><div class="sun"></div>
@@ -160,6 +168,11 @@ const nav=document.getElementById("nav");
 const onScroll=()=>nav.classList.toggle("stuck",scrollY>24);
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 render();
+if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
+let dp;const ib=document.getElementById("install");
+addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;ib.hidden=false});
+ib.addEventListener("click",async()=>{if(!dp)return;dp.prompt();await dp.userChoice;dp=null;ib.hidden=true});
+addEventListener("appinstalled",()=>{ib.hidden=true});
 </script>
 </body>
 </html>
