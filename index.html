@@ -102,6 +102,14 @@ h1{font:500 clamp(44px,10.5vw,84px)/.95 var(--disp);letter-spacing:-.05em;color:
 .light .item small{color:#5a5b5f}
 .foot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:auto;padding-top:14px}
 .foot em{font:400 12px var(--inter);font-style:normal;color:var(--smoke);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item{position:relative}
+.stretch{position:absolute;inset:0;z-index:1;border-radius:16px}
+.stretch:focus-visible{outline:2px solid var(--iris);outline-offset:2px}
+.acts{display:flex;align-items:center;gap:8px;flex:none}
+.copy{position:relative;z-index:2;padding:7px 14px;border:1px solid var(--edge);border-radius:9999px;background:transparent;color:inherit;font:500 13px var(--inter);cursor:pointer;transition:background .15s,color .15s,border-color .15s}
+.light .copy{border-color:var(--frost)}
+.copy:hover{background:var(--iris);border-color:var(--iris);color:#fff}
+.copy.ok{background:var(--ember);border-color:var(--ember);color:#fff}
 .go{flex:none;width:36px;height:36px;border-radius:50%;border:1px solid var(--edge);display:grid;place-items:center;transition:background .2s,border-color .2s}
 .light .go{border-color:var(--frost)}
 .go svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.6}
@@ -163,7 +171,7 @@ const PAL=[["#5683da","#ff8964"],["#ff8964","#5683da"],["#5683da","#a9b8ff"],["#
 const hash=t=>[...t].reduce((a,c)=>(a*31+c.charCodeAt(0))>>>0,7);
 const glyph=n=>{const m=n.match(/^[0-9]+/);return m?m[0]:[...n][0]};
 const item=(p,i,c)=>{const sched=/課表/.test(p.n),h=hash(p.r),x=18+h%64,r=((h>>>3)%21)-10,[c1,c2]=PAL[(h>>>5)%PAL.length];
-return `<a class="item" href="${url(p)}" target="_blank" rel="noopener"><div class="cover" style="--x:${x}%;--r:${r}deg;--c1:${c1};--c2:${c2}"><i class="s"></i><i class="b"></i><span class="chip ${c.t}">${c.n}</span><span class="i">${String(i+1).padStart(2,"0")}</span>${sched?`<span class="g">${esc(glyph(p.n))}</span></div><div class="body"><b>${esc(p.n)}</b><small>${esc(p.d||"")}</small>`:`<span class="t">${esc(p.n)}</span></div><div class="body">${p.d?`<small>${esc(p.d)}</small>`:""}`}<div class="foot"><em>${BASE.replace("https://","")}${p.r}</em><span class="go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div></div></a>`};
+return `<div class="item"><div class="cover" style="--x:${x}%;--r:${r}deg;--c1:${c1};--c2:${c2}"><i class="s"></i><i class="b"></i><span class="chip ${c.t}">${c.n}</span><span class="i">${String(i+1).padStart(2,"0")}</span>${sched?`<span class="g">${esc(glyph(p.n))}</span></div><div class="body"><b>${esc(p.n)}</b><small>${esc(p.d||"")}</small>`:`<span class="t">${esc(p.n)}</span></div><div class="body">${p.d?`<small>${esc(p.d)}</small>`:""}`}<div class="foot"><em>${BASE.replace("https://","")}${p.r}</em><span class="acts"><button class="copy" type="button" data-url="${url(p)}">Copy</button><span class="go"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></span></div></div><a class="stretch" href="${url(p)}" target="_blank" rel="noopener" aria-label="開啟 ${esc(p.n)}"></a></div>`};
 
 function render(q=""){
   q=q.trim().toLowerCase();let shown=0,band=0;
@@ -185,6 +193,12 @@ const nav=document.getElementById("nav");
 const onScroll=()=>nav.classList.toggle("stuck",scrollY>24);
 addEventListener("scroll",onScroll,{passive:true});onScroll();
 render();
+async function copyText(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;opacity:0";document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}}
+document.getElementById("cats").addEventListener("click",async e=>{
+  const b=e.target.closest(".copy");if(!b)return;
+  await copyText(b.dataset.url);b.textContent="Copied";b.classList.add("ok");
+  setTimeout(()=>{b.textContent="Copy";b.classList.remove("ok")},1500);
+});
 if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));
 let dp;const ib=document.getElementById("install");
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();dp=e;ib.hidden=false});
